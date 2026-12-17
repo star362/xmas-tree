@@ -1,0 +1,6 @@
+{
+  "name": "3D Magical Singing Christmas Tree",
+  "description": "会唱歌、可挂载拍立得照片的 3D 动态魔法圣诞树 —— 内置八音盒多声部合成器、双语同步歌词、星云漫游画廊与多主题辉光。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

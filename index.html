@@ -10,7 +10,7 @@
         }
       }
     </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>3D Magical Singing Christmas Tree</title>
     <meta
       name="description"
@@ -60,9 +60,14 @@
 
       html,
       body {
-        width: 100vw;
-        height: 100vh;
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
         overflow: hidden;
+        overscroll-behavior: none;
+        -webkit-text-size-adjust: 100%;
         background: radial-gradient(circle at 50% 35%, #0c192c 0%, #04070f 75%);
         color: var(--text-primary);
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
@@ -77,8 +82,9 @@
       #webgl-mount {
         position: fixed;
         inset: 0;
-        width: 100vw;
-        height: 100vh;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
         z-index: 1;
         touch-action: none;
       }
@@ -92,8 +98,9 @@
       #stardust-canvas {
         position: fixed;
         inset: 0;
-        width: 100vw;
-        height: 100vh;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
         z-index: 3;
         pointer-events: none;
       }
@@ -564,30 +571,111 @@
         transform: translateX(-50%) translateY(0);
       }
 
+      .mobile-play-label {
+        display: none;
+      }
+
+      #mobile-touch-hint {
+        display: none;
+      }
+
       @media (max-width: 768px) {
         #top-stage {
-          top: 6px;
-          padding: 6px 12px 8px;
+          top: calc(6px + env(safe-area-inset-top, 0px));
+          width: 94vw;
+          padding: 4px 10px 6px;
+        }
+
+        .brand-kicker {
+          font-size: 0.7rem;
+          letter-spacing: 0.18em;
+          margin-bottom: 4px;
         }
 
         #lyric-box {
-          min-height: 48px;
-          padding: 3px 10px;
+          min-height: 44px;
+          padding: 2px 6px;
+        }
+
+        #lyric-zh {
+          font-size: 1rem;
+          line-height: 1.38;
+        }
+
+        #lyric-en {
+          font-size: 0.72rem;
         }
 
         #subtle-hint {
           display: none;
         }
 
+        #mobile-touch-hint {
+          display: block;
+          margin-top: 4px;
+          font-size: 11px;
+          color: rgba(235, 228, 212, 0.56);
+          letter-spacing: 0.03em;
+          transition: opacity 0.35s var(--ease-out);
+        }
+
+        body[data-zen='true'] #mobile-touch-hint,
+        body:not([data-focused-photo='']) #mobile-touch-hint {
+          opacity: 0;
+        }
+
+        .welcome-card {
+          width: min(390px, 90vw);
+          padding: 28px 22px 24px;
+          border-radius: 24px;
+          gap: 12px;
+        }
+
+        .welcome-title {
+          font-size: 1.38rem;
+        }
+
+        .welcome-sub {
+          font-size: 0.86rem;
+          line-height: 1.6;
+        }
+
+        #ignite-btn {
+          width: 100%;
+          min-height: 48px;
+          justify-content: center;
+          padding: 13px 20px;
+          font-size: 0.95rem;
+        }
+
+        #toast-msg {
+          top: calc(112px + env(safe-area-inset-top, 0px));
+          max-width: 90vw;
+          text-align: center;
+          white-space: normal;
+          line-height: 1.4;
+          padding: 7px 14px;
+          font-size: 12px;
+        }
+
         #hud-dock-wrap {
-          bottom: 10px;
-          width: 95vw;
+          bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+          width: min(420px, 94vw);
+        }
+
+        /* Slide HUD dock out while inspecting a focused Polaroid on mobile so card & caption bar never collide */
+        body:not([data-focused-photo='']) #hud-dock-wrap {
+          transform: translateX(-50%) translateY(135%);
+          opacity: 0;
+          pointer-events: none;
         }
 
         #hud-dock {
-          border-radius: 18px;
-          padding: 6px 8px;
-          gap: 4px;
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          border-radius: 20px;
+          padding: 7px;
+          gap: 6px;
         }
 
         .hud-divider,
@@ -595,20 +683,50 @@
           display: none;
         }
 
-        .hud-btn {
-          height: 33px;
-          padding: 0 9px;
-          font-size: 11.5px;
+        .hud-btn,
+        .hud-btn-icon {
+          width: 100%;
+          height: 38px;
+          padding: 0 6px;
+          font-size: 12px;
           gap: 4px;
+          border-radius: 13px;
         }
 
-        .hud-btn-icon {
-          width: 33px;
-          padding: 0;
+        .mobile-play-label {
+          display: inline;
+        }
+
+        #zen-restore-btn {
+          right: 16px;
+          bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+          height: 40px;
+          padding: 0 15px;
         }
 
         #photo-focus-bar {
-          bottom: 94px;
+          bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+          width: min(420px, 94vw);
+          padding: 12px 14px;
+          border-radius: 18px;
+          gap: 9px;
+        }
+
+        .focus-header {
+          font-size: 12px;
+          gap: 6px;
+        }
+
+        .mini-btn {
+          height: 34px;
+          padding: 0 11px;
+          font-size: 12px;
+        }
+
+        /* 16px prevents iOS Safari / WeChat forced viewport zoom when editing Polaroid blessing */
+        #caption-input {
+          height: 40px;
+          font-size: 16px;
         }
       }
     </style>
@@ -621,7 +739,7 @@
     data-playing="false"
     data-zen="false"
     data-song="Jingle Bells"
-    data-photo-count="6"
+    data-photo-count="12"
     data-focused-photo=""
   >
     <!-- 3D WebGL Mount -->
@@ -638,6 +756,7 @@
         <div id="lyric-en">Starlight rests upon the pines, awaiting Christmas chimes</div>
       </div>
       <div id="subtle-hint">拖拽旋转视角 · 点击树上拍立得赏析并书写寄语 · 双击夜空许愿流星 · 空格星云漫游</div>
+      <div id="mobile-touch-hint">单指旋转 · 点拍立得欣赏与滑动翻阅 · 双击夜空许愿流星</div>
     </header>
 
     <!-- Non-intrusive Toast Notification -->
@@ -646,7 +765,7 @@
     <!-- Focused Polaroid Caption Editor -->
     <section id="photo-focus-bar" class="glass-panel" aria-label="拍立得寄语编辑">
       <div class="focus-header">
-        <span id="focus-card-index">纪念拍立得 · 1 / 6</span>
+        <span id="focus-card-index">纪念拍立得 · 1 / 12</span>
         <div class="focus-nav-group">
           <button type="button" id="prev-photo-btn" class="mini-btn" aria-label="上一张照片">◀ 上一张</button>
           <button type="button" id="next-photo-btn" class="mini-btn" aria-label="下一张照片">下一张 ▶</button>
@@ -678,6 +797,7 @@
           <svg id="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none">
             <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
           </svg>
+          <span class="mobile-play-label">音乐</span>
         </button>
 
         <span id="track-label" class="hud-track-label" title="当前播放曲目">Jingle Bells</span>
@@ -699,7 +819,7 @@
         </button>
         <input id="photo-file-input" type="file" accept="image/*" multiple hidden />
 
-        <button type="button" id="reset-photo-btn" class="hud-btn" aria-label="重置默认纪念卡" title="恢复默认6张圣诞插画拍立得">
+        <button type="button" id="reset-photo-btn" class="hud-btn" aria-label="重置默认纪念卡" title="恢复默认12张纪念拍立得照片">
           <span>重置卡片</span>
         </button>
 
@@ -813,11 +933,15 @@
 
       async function loadThreeModules() {
         const candidates = [];
-        // 1. Same-origin mirror when hosted on HTTP(S) (instant <80ms, immune to CDN blocks)
+        // 1. Same-origin mirror when hosted on HTTP(S) (instant <80ms, immune to CDN blocks, supports root & subpath)
         if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          const basePath = window.location.pathname.endsWith('/')
+            ? window.location.pathname
+            : `${window.location.pathname.replace(/\/[^/]*\.html?$/i, '')}/`;
+          const localThreeBase = `${window.location.origin}${basePath}__local_three/`;
           candidates.push({
-            core: '/__local_three/build/three.module.js',
-            addons: '/__local_three/examples/jsm/',
+            core: `${localThreeBase}build/three.module.js`,
+            addons: `${localThreeBase}examples/jsm/`,
             timeout: 3200,
           });
         }
@@ -979,7 +1103,7 @@
         ensureContext() {
           try {
             if (this.ctx) {
-              if (this.ctx.state === 'suspended') {
+              if (this.ctx.state !== 'running') {
                 this.ctx.resume().catch(() => {});
               }
               return;
@@ -987,9 +1111,17 @@
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             if (!AudioCtx) return;
             this.ctx = new AudioCtx();
-            if (this.ctx.state === 'suspended') {
+            if (this.ctx.state !== 'running') {
               this.ctx.resume().catch(() => {});
             }
+            // Play 1-frame silent buffer to reliably unlock iOS Safari & WeChat WebAudio
+            try {
+              const unlockBuf = this.ctx.createBuffer(1, 1, 22050);
+              const unlockSrc = this.ctx.createBufferSource();
+              unlockSrc.buffer = unlockBuf;
+              unlockSrc.connect(this.ctx.destination);
+              unlockSrc.start(0);
+            } catch {}
 
             this.analyser = this.ctx.createAnalyser();
             this.analyser.fftSize = 256;
@@ -1491,6 +1623,17 @@
         musicEngine.toggle();
       });
 
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && musicEngine.isPlaying) {
+          if (musicEngine.ctx && musicEngine.ctx.state !== 'running') {
+            musicEngine.ctx.resume().catch(() => {});
+          }
+          if (musicEngine.useCustomAudio && musicEngine.customAudioEl && musicEngine.customAudioEl.paused) {
+            musicEngine.customAudioEl.play().catch(() => {});
+          }
+        }
+      });
+
       document.getElementById('next-song-btn').addEventListener('click', () => {
         musicEngine.nextBuiltinSong();
         showToast(`🎵 切换曲目：《${SONGS[musicEngine.songIndex].title}》`);
@@ -1705,14 +1848,19 @@
           const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 140);
           camera.position.set(0, 2.7, 13.8);
 
+      const isMobileViewport = () =>
+        window.innerWidth <= 768 || /Android|iPhone|iPad|iPod|Mobile|MicroMessenger/i.test(navigator.userAgent);
+
       const renderer = new THREE.WebGLRenderer({
-        antialias: !isSoftwareGl,
+        antialias: !isSoftwareGl && !isMobileViewport(),
         powerPreference: 'high-performance',
       });
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.04;
-      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+      const getOptimalPixelRatio = () =>
+        isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, isMobileViewport() ? 1.75 : 2);
+      renderer.setPixelRatio(getOptimalPixelRatio());
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.shadowMap.enabled = !isSoftwareGl;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1733,8 +1881,12 @@
         const renderPass = new RenderPass(scene, camera);
         composer.addPass(renderPass);
 
+        const bloomScale = isMobileViewport() ? 0.5 : 1.0;
         bloomPass = new UnrealBloomPass(
-          new THREE.Vector2(window.innerWidth, window.innerHeight),
+          new THREE.Vector2(
+            Math.max(1, Math.floor(window.innerWidth * bloomScale)),
+            Math.max(1, Math.floor(window.innerHeight * bloomScale)),
+          ),
           0.74, // strength
           0.52, // radius
           0.82, // threshold: keeps photos (<0.78 luminance) crisp & natural while glowing lights bloom!
@@ -1744,16 +1896,24 @@
 
       function getIdealTreeCamZ() {
         const aspect = window.innerWidth / Math.max(1, window.innerHeight);
-        return aspect < 1.05 ? Math.min(22.5, 13.2 / Math.max(0.56, aspect * 0.95)) : 13.2;
+        if (aspect < 1.05) {
+          return THREE.MathUtils.clamp(10.6 / Math.max(0.42, aspect), 15.2, 23.6);
+        }
+        return 13.2;
+      }
+
+      function getIdealTreeTargetY() {
+        const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+        return aspect < 0.85 ? -0.15 : 0.15;
       }
 
       // OrbitControls with idle auto-rotation
       const controls = new OrbitControls(camera, renderer.domElement);
-      controls.target.set(0, 0.15, 0);
+      controls.target.set(0, getIdealTreeTargetY(), 0);
       controls.enableDamping = !isSoftwareGl;
       controls.dampingFactor = 0.055;
       controls.minDistance = 4.6;
-      controls.maxDistance = 26.0;
+      controls.maxDistance = 29.0;
       controls.minPolarAngle = 0.25;
       controls.maxPolarAngle = Math.PI * 0.515;
       controls.autoRotate = !isSoftwareGl;
@@ -1765,7 +1925,7 @@
       let lastInteractionTime = 0;
       let cameraGlideActive = false;
       const desiredCamPos = new THREE.Vector3(0, 0.58, getIdealTreeCamZ());
-      const desiredTarget = new THREE.Vector3(0, 0.15, 0);
+      const desiredTarget = new THREE.Vector3(0, getIdealTreeTargetY(), 0);
 
       controls.addEventListener('start', () => {
         userInteracting = true;
@@ -2431,295 +2591,47 @@
       scene.add(emberPoints);
 
       /* =========================================================================
-       * 8. 3D POLAROID PHOTO HANGING SYSTEM (6 Default Cards, Upload, Drag & Focus)
+       * 8. 3D POLAROID PHOTO HANGING SYSTEM (Direct OSS Loading like hunliji, Upload, Drag & Focus)
        * ========================================================================= */
       const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
 
-      // Pre-illustrated Christmas artwork painters (512x512 art canvas inside Polaroid)
+      const OSS_PHOTO_BASE_URL = 'https://prod-shouyu.oss-cn-hangzhou.aliyuncs.com/chatrecord/star/wedding/photos/';
+
+      function drawWarmPolaroidPlaceholder(ctx, w, h) {
+        const g = ctx.createRadialGradient(w * 0.5, h * 0.42, 16, w * 0.5, h * 0.5, w * 0.72);
+        g.addColorStop(0, '#2a211c');
+        g.addColorStop(0.55, '#171316');
+        g.addColorStop(1, '#0c0b10');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = 'rgba(244, 199, 102, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(20, 20, w - 40, h - 40);
+
+        ctx.fillStyle = 'rgba(253, 230, 138, 0.82)';
+        ctx.font = '600 24px Cinzel, Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('MEMORY', w * 0.5, h * 0.48);
+        ctx.font = '400 15px "Noto Serif SC", "PingFang SC", serif';
+        ctx.fillStyle = 'rgba(248, 217, 139, 0.62)';
+        ctx.fillText('OSS 云端照片加载中…', w * 0.5, h * 0.56);
+      }
+
+      // Curated wedding memory Polaroids loaded directly from Aliyun OSS (same source as hunliji)
       const PRESET_CARDS = [
-        {
-          caption: '愿星光与麋鹿，载满冬日温柔',
-          draw(ctx, w, h) {
-            const g = ctx.createLinearGradient(0, 0, 0, h);
-            g.addColorStop(0, '#09152b');
-            g.addColorStop(0.6, '#153454');
-            g.addColorStop(1, '#224c5c');
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, w, h);
-
-            // Glowing full moon
-            ctx.fillStyle = '#fff5d6';
-            ctx.beginPath();
-            ctx.arc(w * 0.72, h * 0.26, 56, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Snowy hills & pines
-            ctx.fillStyle = '#0d2238';
-            ctx.beginPath();
-            ctx.moveTo(0, h);
-            ctx.quadraticCurveTo(w * 0.35, h * 0.68, w, h * 0.82);
-            ctx.lineTo(w, h);
-            ctx.fill();
-
-            // Golden leaping reindeer silhouette & sleigh stars
-            ctx.strokeStyle = '#f6d27a';
-            ctx.lineWidth = 4;
-            ctx.beginPath();
-            ctx.moveTo(w * 0.18, h * 0.48);
-            ctx.quadraticCurveTo(w * 0.46, h * 0.28, w * 0.74, h * 0.32);
-            ctx.stroke();
-
-            ctx.fillStyle = '#f8d98b';
-            for (let i = 0; i < 28; i++) {
-              const sx = (i * 73) % w;
-              const sy = ((i * 47) % (h * 0.65));
-              ctx.beginPath();
-              ctx.arc(sx, sy, (i % 3) + 1.4, 0, Math.PI * 2);
-              ctx.fill();
-            }
-
-            // Pine silhouettes
-            [0.18, 0.38, 0.64, 0.85].forEach((px, idx) => {
-              const bx = w * px;
-              const by = h * (0.86 + (idx % 2) * 0.05);
-              ctx.fillStyle = idx % 2 === 0 ? '#0b2c28' : '#123d37';
-              for (let layer = 0; layer < 3; layer++) {
-                ctx.beginPath();
-                ctx.moveTo(bx, by - 95 + layer * 22);
-                ctx.lineTo(bx - 36 + layer * 5, by - 30 + layer * 20);
-                ctx.lineTo(bx + 36 - layer * 5, by - 30 + layer * 20);
-                ctx.closePath();
-                ctx.fill();
-              }
-            });
-          },
-        },
-        {
-          caption: '炉火温热，岁岁常欢愉',
-          draw(ctx, w, h) {
-            const g = ctx.createLinearGradient(0, 0, 0, h);
-            g.addColorStop(0, '#171326');
-            g.addColorStop(0.65, '#30233d');
-            g.addColorStop(1, '#e2e8f0');
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, w, h);
-
-            // Snow slope
-            ctx.fillStyle = '#edf2f7';
-            ctx.beginPath();
-            ctx.moveTo(0, h * 0.72);
-            ctx.quadraticCurveTo(w * 0.5, h * 0.64, w, h * 0.74);
-            ctx.lineTo(w, h);
-            ctx.lineTo(0, h);
-            ctx.fill();
-
-            // Cozy alpine timber cabin
-            ctx.fillStyle = '#5c3324';
-            ctx.fillRect(w * 0.28, h * 0.48, w * 0.44, h * 0.26);
-
-            // Snow-laden pitched roof
-            ctx.fillStyle = '#f8fafc';
-            ctx.beginPath();
-            ctx.moveTo(w * 0.21, h * 0.5);
-            ctx.lineTo(w * 0.5, h * 0.28);
-            ctx.lineTo(w * 0.79, h * 0.5);
-            ctx.closePath();
-            ctx.fill();
-
-            // Warm glowing amber windows
-            ctx.fillStyle = '#ffcf6b';
-            ctx.fillRect(w * 0.36, h * 0.55, 42, 42);
-            ctx.fillRect(w * 0.54, h * 0.55, 42, 42);
-            ctx.strokeStyle = '#4a2518';
-            ctx.lineWidth = 3;
-            ctx.strokeRect(w * 0.36, h * 0.55, 42, 42);
-            ctx.strokeRect(w * 0.54, h * 0.55, 42, 42);
-
-            // Soft falling snow
-            ctx.fillStyle = 'rgba(255,255,255,0.85)';
-            for (let i = 0; i < 34; i++) {
-              ctx.beginPath();
-              ctx.arc((i * 89) % w, (i * 53) % (h * 0.7), 2.5, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          },
-        },
-        {
-          caption: '瑞雪兆丰年，冬安且喜乐',
-          draw(ctx, w, h) {
-            const g = ctx.createLinearGradient(0, 0, 0, h);
-            g.addColorStop(0, '#0f2942');
-            g.addColorStop(1, '#2b5876');
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, w, h);
-
-            ctx.fillStyle = '#f1f5f9';
-            ctx.fillRect(0, h * 0.75, w, h * 0.25);
-
-            // Snowman body & head
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.arc(w * 0.5, h * 0.65, 68, 0, Math.PI * 2);
-            ctx.arc(w * 0.5, h * 0.43, 46, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Top hat
-            ctx.fillStyle = '#1e293b';
-            ctx.fillRect(w * 0.37, h * 0.31, w * 0.26, 12);
-            ctx.fillRect(w * 0.41, h * 0.19, w * 0.18, 48);
-
-            // Crimson scarf
-            ctx.fillStyle = '#dc2626';
-            ctx.fillRect(w * 0.39, h * 0.51, w * 0.22, 18);
-            ctx.fillRect(w * 0.53, h * 0.52, 20, 56);
-
-            // Carrot nose & coal smile
-            ctx.fillStyle = '#f97316';
-            ctx.beginPath();
-            ctx.moveTo(w * 0.5, h * 0.43);
-            ctx.lineTo(w * 0.6, h * 0.45);
-            ctx.lineTo(w * 0.5, h * 0.47);
-            ctx.fill();
-
-            ctx.fillStyle = '#0f172a';
-            ctx.beginPath();
-            ctx.arc(w * 0.45, h * 0.4, 4.5, 0, Math.PI * 2);
-            ctx.arc(w * 0.54, h * 0.4, 4.5, 0, Math.PI * 2);
-            ctx.fill();
-          },
-        },
-        {
-          caption: '心有北极星辰，所愿皆成真',
-          draw(ctx, w, h) {
-            const g = ctx.createRadialGradient(w * 0.5, h * 0.38, 12, w * 0.5, h * 0.45, w * 0.75);
-            g.addColorStop(0, '#4a3520');
-            g.addColorStop(0.45, '#13243b');
-            g.addColorStop(1, '#070e1c');
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, w, h);
-
-            // Bethlehem Compass Star
-            ctx.save();
-            ctx.translate(w * 0.5, h * 0.4);
-            ctx.fillStyle = '#fde68a';
-            for (let r = 0; r < 8; r++) {
-              ctx.save();
-              ctx.rotate((r * Math.PI) / 4);
-              const len = r % 2 === 0 ? 115 : 64;
-              ctx.beginPath();
-              ctx.moveTo(0, -len);
-              ctx.lineTo(14, 0);
-              ctx.lineTo(0, 18);
-              ctx.lineTo(-14, 0);
-              ctx.closePath();
-              ctx.fill();
-              ctx.restore();
-            }
-            ctx.restore();
-
-            // Mountain peaks silhouette
-            ctx.fillStyle = '#091426';
-            ctx.beginPath();
-            ctx.moveTo(0, h);
-            ctx.lineTo(w * 0.26, h * 0.72);
-            ctx.lineTo(w * 0.48, h * 0.84);
-            ctx.lineTo(w * 0.74, h * 0.68);
-            ctx.lineTo(w, h * 0.86);
-            ctx.lineTo(w, h);
-            ctx.closePath();
-            ctx.fill();
-          },
-        },
-        {
-          caption: '冬夜热可可，温暖每一刻',
-          draw(ctx, w, h) {
-            const g = ctx.createLinearGradient(0, 0, 0, h);
-            g.addColorStop(0, '#3b151e');
-            g.addColorStop(1, '#1c0c12');
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, w, h);
-
-            // Wooden table
-            ctx.fillStyle = '#4a281b';
-            ctx.fillRect(0, h * 0.72, w, h * 0.28);
-
-            // Festive Crimson Mug
-            ctx.strokeStyle = '#e11d48';
-            ctx.lineWidth = 14;
-            ctx.beginPath();
-            ctx.arc(w * 0.67, h * 0.58, 34, -Math.PI * 0.5, Math.PI * 0.5);
-            ctx.stroke();
-
-            ctx.fillStyle = '#be123c';
-            const mx = w * 0.31;
-            const my = h * 0.43;
-            const mw = w * 0.38;
-            const mh = h * 0.34;
-            const mr = 22;
-            ctx.beginPath();
-            ctx.moveTo(mx + mr, my);
-            ctx.arcTo(mx + mw, my, mx + mw, my + mh, mr);
-            ctx.arcTo(mx + mw, my + mh, mx, my + mh, mr);
-            ctx.arcTo(mx, my + mh, mx, my, mr);
-            ctx.arcTo(mx, my, mx + mw, my, mr);
-            ctx.closePath();
-            ctx.fill();
-
-            // Cream & marshmallows
-            ctx.fillStyle = '#fffbeb';
-            ctx.beginPath();
-            ctx.ellipse(w * 0.5, h * 0.44, w * 0.18, 22, 0, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Rising warm steam swirls
-            ctx.strokeStyle = 'rgba(255,245,225,0.55)';
-            ctx.lineWidth = 4;
-            [0.43, 0.51, 0.58].forEach((sx) => {
-              ctx.beginPath();
-              ctx.moveTo(w * sx, h * 0.36);
-              ctx.bezierCurveTo(w * sx - 16, h * 0.27, w * sx + 16, h * 0.21, w * sx, h * 0.14);
-              ctx.stroke();
-            });
-          },
-        },
-        {
-          caption: 'Merry Christmas · 圣诞喜乐常伴',
-          draw(ctx, w, h) {
-            const g = ctx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.65);
-            g.addColorStop(0, '#134e35');
-            g.addColorStop(1, '#072418');
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, w, h);
-
-            // Gold foil holly wreath
-            ctx.strokeStyle = '#f4c766';
-            ctx.lineWidth = 3;
-            ctx.strokeRect(22, 22, w - 44, h - 44);
-
-            for (let i = 0; i < 24; i++) {
-              const ang = (i / 24) * Math.PI * 2;
-              const rx = w * 0.5 + Math.cos(ang) * 116;
-              const ry = h * 0.48 + Math.sin(ang) * 116;
-              ctx.fillStyle = i % 2 === 0 ? '#1f7a50' : '#2d9966';
-              ctx.beginPath();
-              ctx.arc(rx, ry, 24, 0, Math.PI * 2);
-              ctx.fill();
-              if (i % 4 === 0) {
-                ctx.fillStyle = '#ef4444';
-                ctx.beginPath();
-                ctx.arc(rx * 0.96 + w * 0.02, ry * 0.96 + h * 0.02, 7.5, 0, Math.PI * 2);
-                ctx.fill();
-              }
-            }
-
-            ctx.fillStyle = '#fde68a';
-            ctx.font = '700 32px Cinzel, Georgia, serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('NOËL', w * 0.5, h * 0.48);
-            ctx.font = '500 20px Cinzel, Georgia, serif';
-            ctx.fillText('2026', w * 0.5, h * 0.56);
-          },
-        },
+        { fileName: '1aef96e66o9f7b3db023237ed4974e24.JPG', focusY: 0.58, caption: '花影童话 · 岁岁常欢愉' },
+        { fileName: '08c737642k2cb81c00ef768b1bd7ef9b.JPG', focusY: 0.5, caption: '林间微风 · 心动如初见' },
+        { fileName: '0ee0a991auf0a682a6bfacebc474ea6b.JPG', focusY: 0.58, caption: '流光倾泻 · 唯你为归途' },
+        { fileName: '1c4310e8elf41986c1e23794deedf0bd.JPG', focusY: 0.52, caption: '天使见证 · 许一生笃定' },
+        { fileName: '07b641d42o3f597163cbfc883ba9b49f.JPG', focusY: 0.62, caption: '星光圣殿 · 执手共白头' },
+        { fileName: '20d9b6e9bn601133d5ad73126db418bb.JPG', focusY: 0.45, caption: '门启星夜 · 朝夕皆长情' },
+        { fileName: '271ef66aet1a962a4be42d8b44f9915c.JPG', focusY: 0.48, caption: '深情一吻 · 温柔满冬日' },
+        { fileName: '43050bff4g442c5ef5e2d2236ef8ecaa.JPG', focusY: 0.24, caption: '繁花入梦 · 笑眼映星辰' },
+        { fileName: '623a8a352p72bc33d18c575e7aee006c.JPG', focusY: 0.5, caption: '雪山城堡 · 浪漫永不落幕' },
+        { fileName: '67802cdbbg49e18f55f9330799a101fc.JPG', focusY: 0.5, caption: '粉色奇遇 · 甜蜜满圣诞' },
+        { fileName: '6ead02e4cq951a836febe4679f00b662.JPG', focusY: 0.28, caption: '碧水青山 · 山水一程有幸' },
+        { fileName: '6f2290016vdfabec1d00f7a154429c26.JPG', focusY: 0.5, caption: '四时春秋 · 与你岁岁相伴' },
       ];
 
       function renderPolaroidCanvasTexture(cardRecord) {
@@ -2759,10 +2671,12 @@
           let dy = py;
           if (imgRatio > boxRatio) {
             dw = ph * imgRatio;
-            dx = px - (dw - pw) * 0.5;
+            const fx = typeof cardRecord.focusX === 'number' ? cardRecord.focusX : 0.5;
+            dx = px - (dw - pw) * fx;
           } else {
             dh = pw / imgRatio;
-            dy = py - (dh - ph) * 0.5;
+            const fy = typeof cardRecord.focusY === 'number' ? cardRecord.focusY : 0.42;
+            dy = py - (dh - ph) * fy;
           }
           ctx.drawImage(img, dx, dy, dw, dh);
         } else if (cardRecord.drawFn) {
@@ -2831,6 +2745,13 @@
       const polaroidFrameGeo = new THREE.BoxGeometry(0.84, 1.05, 0.036);
       const polaroidRimGeo = new THREE.BoxGeometry(0.865, 1.075, 0.024);
       const polaroidFaceGeo = new THREE.PlaneGeometry(0.82, 1.025);
+      const polaroidTouchHitGeo = new THREE.PlaneGeometry(1.14, 1.36);
+      const polaroidTouchHitMat = new THREE.MeshBasicMaterial({
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
       const cordGeo = new THREE.CylinderGeometry(0.007, 0.007, 0.34, 8);
       const ringGeo = new THREE.TorusGeometry(0.032, 0.008, 8, 18);
 
@@ -2923,7 +2844,10 @@
           cardHolder.add(backFace);
 
           frameBox.userData.cardIndex = idx;
-          polaroidHitMeshes.push(frontFace, backFace, frameBox);
+          const touchHitPlane = new THREE.Mesh(polaroidTouchHitGeo, polaroidTouchHitMat);
+          touchHitPlane.userData.cardIndex = idx;
+          cardHolder.add(touchHitPlane);
+          polaroidHitMeshes.push(frontFace, backFace, frameBox, touchHitPlane);
 
           card.pivotGroup = pivotGroup;
           card.swingGroup = swingGroup;
@@ -2938,19 +2862,164 @@
         document.body.dataset.photoCount = String(polaroidCards.length);
       }
 
+      const presetImageCache = new Map();
+      let ossLoadGeneration = 0;
+
+      // Downscales high-megapixel OSS DSLR photos once into a compact offscreen canvas
+      // so iOS Safari / WeChat never holds 12x 24MP uncompressed bitmaps (~1GB) in RAM.
+      function bakeCompactImageSource(img) {
+        const nw = img.naturalWidth || img.width || 1;
+        const nh = img.naturalHeight || img.height || 1;
+        const maxSide = 720;
+        if (Math.max(nw, nh) <= maxSide) return img;
+        const scale = maxSide / Math.max(nw, nh);
+        const cw = Math.max(1, Math.round(nw * scale));
+        const ch = Math.max(1, Math.round(nh * scale));
+        const off = document.createElement('canvas');
+        off.width = cw;
+        off.height = ch;
+        const octx = off.getContext('2d');
+        octx.drawImage(img, 0, 0, cw, ch);
+        return off;
+      }
+
+      function loadSingleOssImage(url, priority = 'auto') {
+        if (presetImageCache.has(url)) {
+          return Promise.resolve(presetImageCache.get(url));
+        }
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.decoding = 'async';
+          if ('fetchPriority' in img) {
+            img.fetchPriority = priority;
+          }
+          let settled = false;
+          const finish = (ok) => {
+            if (settled) return;
+            settled = true;
+            if (!ok || !(img.naturalWidth > 0)) {
+              resolve(null);
+              return;
+            }
+            const finalize = () => {
+              try {
+                const compact = bakeCompactImageSource(img);
+                presetImageCache.set(url, compact);
+                if (compact !== img) {
+                  img.onload = null;
+                  img.onerror = null;
+                  img.src = '';
+                }
+                resolve(compact);
+              } catch {
+                resolve(null);
+              }
+            };
+            if (typeof img.decode === 'function') {
+              img.decode().then(finalize).catch(finalize);
+            } else {
+              finalize();
+            }
+          };
+          img.onload = () => finish(true);
+          img.onerror = () => finish(false);
+          img.src = url;
+        });
+      }
+
+      async function resolveLiveOssUrlsForPresets() {
+        const fallbackUrls = PRESET_CARDS.map((p) => `${OSS_PHOTO_BASE_URL}${encodeURIComponent(p.fileName)}`);
+        if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
+          return fallbackUrls;
+        }
+        try {
+          const ctrl = new AbortController();
+          const timer = window.setTimeout(() => ctrl.abort(), 3500);
+          const res = await fetch('/api/media', {
+            method: 'GET',
+            headers: { Accept: 'application/json' },
+            signal: ctrl.signal,
+          }).finally(() => clearTimeout(timer));
+          if (!res.ok) return fallbackUrls;
+          const payload = await res.json();
+          const photos = payload && payload.success && payload.data && Array.isArray(payload.data.photos)
+            ? payload.data.photos
+            : null;
+          if (!photos || !photos.length) return fallbackUrls;
+
+          const byFileName = new Map();
+          for (const item of photos) {
+            if (!item || typeof item.url !== 'string') continue;
+            const fname = String(item.key || item.url).split('/').pop();
+            if (fname) byFileName.set(decodeURIComponent(fname), item.url);
+          }
+
+          const usedUrls = new Set();
+          const resolved = PRESET_CARDS.map((p) => {
+            const matchedUrl = byFileName.get(p.fileName);
+            if (matchedUrl) {
+              usedUrls.add(matchedUrl);
+              return matchedUrl;
+            }
+            return null;
+          });
+
+          // If any preset filename was removed from OSS, fill transparently with remaining live OSS photos
+          const extras = photos.map((item) => item.url).filter((u) => u && !usedUrls.has(u));
+          let extraIdx = 0;
+          return resolved.map((u, idx) => u || extras[extraIdx++] || fallbackUrls[idx]);
+        } catch {
+          return fallbackUrls;
+        }
+      }
+
       function initPresetPolaroids() {
+        const gen = ++ossLoadGeneration;
         polaroidCards.forEach((c) => {
           c.texture?.dispose();
           c.faceMat?.dispose();
         });
-        polaroidCards = PRESET_CARDS.map((p) => ({
-          caption: p.caption,
-          drawFn: p.draw,
-          image: null,
-        }));
+        polaroidCards = PRESET_CARDS.map((p) => {
+          const directUrl = `${OSS_PHOTO_BASE_URL}${encodeURIComponent(p.fileName)}`;
+          const cachedImg = presetImageCache.get(directUrl) || null;
+          return {
+            caption: p.caption,
+            focusX: p.focusX,
+            focusY: p.focusY,
+            drawFn: drawWarmPolaroidPlaceholder,
+            image: cachedImg,
+          };
+        });
         hasCustomUserPhotos = false;
         closeFocusedPhoto();
         rebuildPolaroidMeshes();
+
+        // Progressive OSS loading queue (2 concurrent on mobile, 3 on desktop, just like hunliji)
+        (async () => {
+          const urls = await resolveLiveOssUrlsForPresets();
+          if (gen !== ossLoadGeneration || hasCustomUserPhotos) return;
+
+          let cursor = 0;
+          const concurrency = isMobileViewport() ? 2 : 3;
+          const worker = async () => {
+            while (cursor < polaroidCards.length) {
+              const idx = cursor++;
+              if (gen !== ossLoadGeneration || hasCustomUserPhotos) return;
+              const targetCard = polaroidCards[idx];
+              const url = urls[idx];
+              if (!targetCard || !url) continue;
+              if (targetCard.image && presetImageCache.get(url) === targetCard.image) continue;
+              const loadedImg = await loadSingleOssImage(url, idx < 2 ? 'high' : 'low');
+              if (gen !== ossLoadGeneration || hasCustomUserPhotos) return;
+              if (loadedImg && polaroidCards[idx] === targetCard) {
+                targetCard.image = loadedImg;
+                renderPolaroidCanvasTexture(targetCard);
+              }
+            }
+          };
+          await Promise.all(Array.from({ length: concurrency }, () => worker()));
+        })();
       }
 
       function handleUploadedImageFiles(fileList) {
@@ -2966,9 +3035,10 @@
             const img = new Image();
             img.onload = () => {
               const cleanName = file.name.replace(/\.[^/.]+$/, '').slice(0, 18);
+              const compactSource = bakeCompactImageSource(img);
               newRecords.push({
                 caption: cleanName ? `${cleanName} · 圣诞快乐` : '温暖圣诞记忆 · Merry Christmas',
-                image: img,
+                image: compactSource,
                 drawFn: null,
               });
               loadedCount++;
@@ -3011,6 +3081,7 @@
         const wrapped = ((index % polaroidCards.length) + polaroidCards.length) % polaroidCards.length;
         focusedCardIndex = wrapped;
         controls.autoRotate = false;
+        controls.enabled = false;
 
         const card = polaroidCards[wrapped];
         document.body.dataset.focusedPhoto = String(wrapped);
@@ -3021,6 +3092,7 @@
 
       function closeFocusedPhoto() {
         focusedCardIndex = -1;
+        controls.enabled = true;
         document.body.dataset.focusedPhoto = '';
         focusBarEl.classList.remove('visible');
         captionInputEl.blur();
@@ -3060,12 +3132,31 @@
         pointerNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
       }
 
+      const activeTouchPointers = new Set();
+      let gestureHadMultiTouch = false;
+      let lastSkyTapTime = 0;
+      let lastSkyTapPos = { x: 0, y: 0 };
+
       renderer.domElement.addEventListener('pointerdown', (e) => {
-        pointerDownPos = { x: e.clientX, y: e.clientY };
+        activeTouchPointers.add(e.pointerId);
+        if (activeTouchPointers.size > 1) {
+          gestureHadMultiTouch = true;
+        } else {
+          gestureHadMultiTouch = false;
+          pointerDownPos = { x: e.clientX, y: e.clientY };
+        }
+      });
+
+      renderer.domElement.addEventListener('pointercancel', (e) => {
+        activeTouchPointers.delete(e.pointerId);
       });
 
       renderer.domElement.addEventListener('pointermove', (e) => {
-        spawnStardustAt(e.clientX, e.clientY, 2);
+        if (activeTouchPointers.size <= 1) {
+          spawnStardustAt(e.clientX, e.clientY, e.pointerType === 'touch' ? 1 : 2);
+        }
+
+        if (e.pointerType === 'touch') return;
 
         const now = performance.now();
         if (now - lastRaycastTs < 45) return;
@@ -3084,8 +3175,24 @@
       });
 
       renderer.domElement.addEventListener('pointerup', (e) => {
-        const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
-        if (dist > 7) return; // Was an orbit drag, not a click
+        activeTouchPointers.delete(e.pointerId);
+        if (gestureHadMultiTouch) {
+          if (activeTouchPointers.size === 0) gestureHadMultiTouch = false;
+          return;
+        }
+
+        const dx = e.clientX - pointerDownPos.x;
+        const dy = e.clientY - pointerDownPos.y;
+        const dist = Math.hypot(dx, dy);
+
+        // Horizontal swipe gesture flips through focused Polaroid gallery on phones & tablets
+        if (focusedCardIndex >= 0 && Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+          focusPhotoByIndex(dx < 0 ? focusedCardIndex + 1 : focusedCardIndex - 1);
+          return;
+        }
+
+        const maxTapDist = e.pointerType === 'touch' ? 18 : 8;
+        if (dist > maxTapDist) return; // Was an orbit drag, not a tap
 
         updatePointerNdc(e.clientX, e.clientY);
         raycaster.setFromCamera(pointerNdc, camera);
@@ -3093,13 +3200,28 @@
 
         if (hits.length > 0 && typeof hits[0].object.userData.cardIndex === 'number') {
           const idx = hits[0].object.userData.cardIndex;
+          lastSkyTapTime = 0;
           if (focusedCardIndex === idx) {
-            captionInputEl.focus();
+            if (e.pointerType !== 'touch') {
+              captionInputEl.focus();
+            }
           } else {
             focusPhotoByIndex(idx);
           }
         } else if (focusedCardIndex >= 0) {
           closeFocusedPhoto();
+        } else if (e.pointerType === 'touch') {
+          // Mobile double-tap on blank sky launches a wishing shooting star & micro-firework
+          const now = performance.now();
+          const tapGap = now - lastSkyTapTime;
+          const tapSpan = Math.hypot(e.clientX - lastSkyTapPos.x, e.clientY - lastSkyTapPos.y);
+          if (tapGap > 40 && tapGap < 350 && tapSpan < 38) {
+            lastSkyTapTime = 0;
+            launchWishingMeteor(e.clientX, e.clientY);
+          } else {
+            lastSkyTapTime = now;
+            lastSkyTapPos = { x: e.clientX, y: e.clientY };
+          }
         }
       });
 
@@ -3211,7 +3333,7 @@
       onThreeIgnited = () => {
         cameraGlideActive = true;
         desiredCamPos.set(0, 0.58, getIdealTreeCamZ());
-        desiredTarget.set(0, 0.15, 0);
+        desiredTarget.set(0, getIdealTreeTargetY(), 0);
       };
 
       onToggleNebula = () => {
@@ -3224,10 +3346,10 @@
         if (isNebulaMode) {
           desiredCamPos.set(0, 0.55, 0.35);
           desiredTarget.set(0, 0.35, -3.5);
-          showToast('✨ 星云漫游已开启 · 拖拽环视 360° 璀璨星空画廊');
+          showToast('✨ 星云漫游已开启 · 滑动环视 360° 璀璨星空画廊');
         } else {
           desiredCamPos.set(0, 0.58, getIdealTreeCamZ());
-          desiredTarget.set(0, 0.15, 0);
+          desiredTarget.set(0, getIdealTreeTargetY(), 0);
           showToast('🎄 星尘汇聚 · 回归魔法圣诞树');
         }
       };
@@ -3251,7 +3373,7 @@
 
       onResetPhotos = () => {
         initPresetPolaroids();
-        showToast('已恢复 6 张圣诞主题插画拍立得');
+        showToast('✨ 已恢复 12 张默认纪念拍立得');
       };
 
       onCloseFocusedPhoto = () => {
@@ -3261,7 +3383,7 @@
       if (isAutostart) {
         ignitionWave = 1.0;
         desiredCamPos.set(0, 0.58, getIdealTreeCamZ());
-        desiredTarget.set(0, 0.15, 0);
+        desiredTarget.set(0, getIdealTreeTargetY(), 0);
         camera.position.copy(desiredCamPos);
         controls.target.copy(desiredTarget);
         controls.update();
@@ -3290,14 +3412,19 @@
       window.addEventListener('resize', () => {
         const w = window.innerWidth;
         const h = window.innerHeight;
-        camera.aspect = w / h;
+        camera.aspect = w / Math.max(1, h);
         camera.updateProjectionMatrix();
+        renderer.setPixelRatio(getOptimalPixelRatio());
         renderer.setSize(w, h);
         if (composer) composer.setSize(w, h);
-        if (bloomPass) bloomPass.resolution.set(w, h);
+        if (bloomPass) {
+          const bloomScale = isMobileViewport() ? 0.5 : 1.0;
+          bloomPass.resolution.set(Math.max(1, Math.floor(w * bloomScale)), Math.max(1, Math.floor(h * bloomScale)));
+        }
         resizeDustCanvas();
-        if (isLit && !isNebulaMode && !userInteracting) {
+        if (isLit && !isNebulaMode && !userInteracting && focusedCardIndex < 0) {
           desiredCamPos.set(0, 0.58, getIdealTreeCamZ());
+          desiredTarget.set(0, getIdealTreeTargetY(), 0);
           cameraGlideActive = true;
         }
       });
@@ -3475,11 +3602,15 @@
         // 7. 3D Polaroid Ornaments: Pendulum Breeze, Hover Highlight & Smooth Camera-Front Focus
         camera.getWorldDirection(_camForward);
         _camUp.copy(camera.up).applyQuaternion(camera.quaternion);
-        const focusDist = 3.25;
+        const isPortraitCam = camera.aspect < 0.95;
+        const focusDist = isPortraitCam
+          ? THREE.MathUtils.clamp(1.82 / Math.max(0.4, camera.aspect), 3.45, 4.45)
+          : 3.25;
+        const focusUpOffset = isPortraitCam ? 1.32 : 1.18;
         _focusWorldPos
           .copy(camera.position)
           .addScaledVector(_camForward, focusDist)
-          .addScaledVector(_camUp, 1.18);
+          .addScaledVector(_camUp, focusUpOffset);
         _lookMat.lookAt(camera.position, _focusWorldPos, _camUp);
         _focusQuat.setFromRotationMatrix(_lookMat);
 
